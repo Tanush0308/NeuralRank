@@ -1,0 +1,20 @@
+ranking:
+  mode: hybrid
+
+
+retrieval:
+  candidate_count: 100
+  final_results: 10
+
+
+neural_ranker:
+  enabled: true
+
+  # Load your fine-tuned NeuralRank model
+  model_source: local
+  model_path: models/checkpoints/neuralrank-v1-final
+
+  # Inference optimization
+  batch_size: 32
+  device: auto
+  max_length: 512

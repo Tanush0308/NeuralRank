@@ -1,0 +1,50 @@
+model:
+  base_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  max_length: 512
+
+
+training:
+  epochs: 3
+  batch_size: 8
+  learning_rate: 2.0e-5
+  fp16: true
+  gradient_accumulation_steps: 4
+  gradient_clip: 1.0
+  evaluation_steps: 1000
+  early_stopping: true
+  patience: 3
+
+
+optimizer:
+  type: AdamW
+
+
+data:
+  max_samples: 50000
+  train_split: 0.9
+
+
+negative_sampling:
+  hard_negatives: true
+  easy_negatives: true
+  negatives_per_query: 5
+
+  # BM25 hard negative mining
+  bm25_pool_size: 50
+  bm25_negative_start_rank: 5
+  bm25_negative_end_rank: 30
+
+  # Neural hard negative mining
+  use_cross_encoder_mining: true
+
+
+cross_encoder_mining:
+  batch_size: 64
+
+
+checkpoint:
+  save_dir: models/checkpoints/neuralrank-v1-final
+
+
+experiment:
+  seed: 42

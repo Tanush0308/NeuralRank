@@ -8,13 +8,17 @@ pydantic-settings
 pyyaml
 
 # Retrieval
-elasticsearch
+elasticsearch>=8.0.0,<9.0.0
 qdrant-client
 
 # ML
 datasets
 sentence-transformers
+transformers
 torch
 numpy
 pandas
 tqdm
+accelerate
+scikit-learn
+tensorboard
