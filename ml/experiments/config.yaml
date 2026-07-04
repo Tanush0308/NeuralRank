@@ -1,0 +1,3 @@
+dataset: msmarco-100k
+model: MiniLM-L6-v2
+retriever: Hybrid

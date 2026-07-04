@@ -1,0 +1,20 @@
+# Backend
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+pydantic-settings
+pyyaml
+
+# Retrieval
+elasticsearch
+qdrant-client
+
+# ML
+datasets
+sentence-transformers
+torch
+numpy
+pandas
+tqdm

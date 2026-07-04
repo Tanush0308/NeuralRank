@@ -1,0 +1,4 @@
+dataset:
+  name: "Tevatron/msmarco-passage"
+  passages: 100000
+  queries: 10000

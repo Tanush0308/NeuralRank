@@ -1,0 +1,8 @@
+bm25:
+  top_k: 100
+
+vector:
+  top_k: 100
+
+rrf:
+  k: 60
