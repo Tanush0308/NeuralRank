@@ -1,0 +1,207 @@
+# ============================================================
+# NeuralRank Phase 3.1
+# Production Learning-To-Rank Configuration
+# ============================================================
+
+
+# ------------------------------------------------------------
+# LambdaMART Model
+# ------------------------------------------------------------
+
+model:
+  path: models/ltr/lambdamart.pkl
+  feature_file: models/ltr/features.json
+  metadata_file: models/ltr/metadata.json
+
+
+# ------------------------------------------------------------
+# Candidate Generation
+# ------------------------------------------------------------
+
+candidates:
+
+  # BM25 + Vector retrieval pool
+  first_stage_candidates: 1000
+
+  # Documents sent into NeuralRank-v1 Cross Encoder
+  rerank_candidates: 100
+
+  # Documents scored by LambdaMART
+  ltr_candidates: 100
+
+
+
+# ------------------------------------------------------------
+# Feature Configuration
+# ------------------------------------------------------------
+
+features:
+
+  # Lexical signals
+  use_bm25: true
+  use_bm25_rank: true
+
+
+  # Semantic vector signals
+  use_vector: true
+  use_vector_rank: true
+
+
+  # Hybrid RRF signals
+  use_rrf: true
+  use_hybrid_rank: true
+
+
+  # NeuralRank-v1 signals
+  use_cross_encoder: true
+  use_cross_encoder_rank: true
+
+
+  # Document quality
+  use_quality: true
+
+
+  # Phase 3.4 user feedback signals
+  use_feedback: false
+
+
+
+# ------------------------------------------------------------
+# LambdaMART Training
+# ------------------------------------------------------------
+
+training:
+
+  # LightGBM LambdaMART parameters
+
+  objective: lambdarank
+
+  metric: ndcg
+
+  boosting_type: gbdt
+
+
+  learning_rate: 0.03
+
+  trees: 1000
+
+  num_leaves: 63
+
+  min_child_samples: 30
+
+
+  subsample: 0.8
+
+  colsample_bytree: 0.8
+
+
+  random_state: 42
+
+
+  # Validation
+
+  early_stopping_rounds: 100
+
+
+  eval_at:
+
+    - 1
+
+    - 3
+
+    - 5
+
+    - 10
+
+
+
+# ------------------------------------------------------------
+# Dataset Builder
+# ------------------------------------------------------------
+
+dataset:
+
+  train_split: 0.8
+
+
+  # candidates generated per query
+  candidates_per_query: 100
+
+
+  batch_size: 32
+
+
+  save_path: data/ltr
+
+
+
+# ------------------------------------------------------------
+# Relevance Labels
+# ------------------------------------------------------------
+
+relevance:
+
+  # MS MARCO uses binary relevance
+  msmarco_binary_mode: true
+
+
+  labels:
+
+    positive: 3
+
+    negative: 0
+
+
+
+# ------------------------------------------------------------
+# Debug / Experiment Scale
+# ------------------------------------------------------------
+
+debug:
+
+  # Keep true for controlled experiments.
+  # Change false for full dataset training.
+
+  enabled: true
+
+
+  # Current production-scale experiment
+  max_queries: 5000
+
+
+
+# ------------------------------------------------------------
+# Reports
+# ------------------------------------------------------------
+
+reports:
+
+  dataset_report:
+
+    reports/ltr_dataset_report.json
+
+
+  evaluation_report:
+
+    reports/ltr_evaluation.json
+
+
+  feature_importance:
+
+    reports/ltr_feature_importance.json
+
+
+
+# ------------------------------------------------------------
+# Inference
+# ------------------------------------------------------------
+
+inference:
+
+  batch_prediction: true
+
+
+  fallback_to_neuralrank: true
+
+
+  explain_enabled: true

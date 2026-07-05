@@ -1,0 +1,10 @@
+{
+    "total_queries": 3244,
+    "train_queries": 2595,
+    "validation_queries": 649,
+    "training_samples": 439468,
+    "positive_documents": 3452,
+    "negative_documents": 544917,
+    "average_candidates_per_query": 169,
+    "feature_count": 16
+}

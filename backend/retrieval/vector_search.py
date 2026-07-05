@@ -259,11 +259,7 @@ class VectorRetriever(BaseRetriever):
 
         results = []
 
-
-
-        for point in response.points:
-
-
+        for rank, point in enumerate(response.points, start=1):
 
             results.append(
 
@@ -271,19 +267,16 @@ class VectorRetriever(BaseRetriever):
 
                     "doc_id": point.payload["doc_id"],
 
-
                     "text": point.payload.get(
                         "text",
                         ""
                     ),
 
-
-                    "vector_score": point.score
+                    "vector_score": point.score,
+                    "vector_rank": rank
 
                 }
 
             )
-
-
 
         return results

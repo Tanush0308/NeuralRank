@@ -1,0 +1,18 @@
+[
+    "bm25_score",
+    "bm25_rank",
+    "embedding_similarity",
+    "vector_rank",
+    "rrf_score",
+    "hybrid_rank",
+    "cross_encoder_score",
+    "cross_encoder_rank",
+    "query_coverage",
+    "exact_match",
+    "document_length",
+    "normalized_length",
+    "freshness_score",
+    "click_count",
+    "ctr",
+    "dwell_time"
+]

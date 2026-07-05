@@ -71,9 +71,13 @@ class HybridSearchEngine:
                         0.0
                     ),
 
+                    "bm25_rank": result.get(
+                        "bm25_rank",
+                        9999
+                    ),
 
                     "vector_score": 0.0,
-
+                    "vector_rank": 9999,
 
                     "rrf_score": 0.0
 
@@ -127,13 +131,17 @@ class HybridSearchEngine:
 
 
                     "bm25_score": 0.0,
-
+                    "bm25_rank": 9999,
 
                     "vector_score": result.get(
                         "vector_score",
                         0.0
                     ),
-
+                    
+                    "vector_rank": result.get(
+                        "vector_rank",
+                        9999
+                    ),
 
                     "rrf_score": 0.0
 
@@ -145,12 +153,17 @@ class HybridSearchEngine:
 
 
                 doc_map[doc_id]["vector_score"] = (
-
                     result.get(
                         "vector_score",
                         0.0
                     )
-
+                )
+                
+                doc_map[doc_id]["vector_rank"] = (
+                    result.get(
+                        "vector_rank",
+                        9999
+                    )
                 )
 
 
@@ -189,7 +202,7 @@ class HybridSearchEngine:
         ):
 
 
-            doc["rank"] = index + 1
+            doc["hybrid_rank"] = index + 1
 
 
 

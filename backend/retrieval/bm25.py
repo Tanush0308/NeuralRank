@@ -71,11 +71,12 @@ class BM25Retriever(BaseRetriever):
             return []
             
         results = []
-        for hit in res["hits"]["hits"]:
+        for rank, hit in enumerate(res["hits"]["hits"], start=1):
             results.append({
                 "doc_id": hit["_source"]["doc_id"],
                 "text": hit["_source"].get("text", ""),
-                "bm25_score": hit["_score"]
+                "bm25_score": hit["_score"],
+                "bm25_rank": rank
             })
             
         return results

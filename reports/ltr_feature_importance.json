@@ -1,0 +1,18 @@
+{
+    "bm25_score": 9.530791788856305,
+    "bm25_rank": 7.331378299120235,
+    "embedding_similarity": 11.143695014662756,
+    "vector_rank": 8.357771260997067,
+    "rrf_score": 11.143695014662756,
+    "hybrid_rank": 5.425219941348973,
+    "cross_encoder_score": 9.67741935483871,
+    "cross_encoder_rank": 11.730205278592376,
+    "query_coverage": 10.117302052785924,
+    "exact_match": 0.0,
+    "document_length": 12.609970674486803,
+    "normalized_length": 2.932551319648094,
+    "freshness_score": 0.0,
+    "click_count": 0.0,
+    "ctr": 0.0,
+    "dwell_time": 0.0
+}
