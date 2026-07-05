@@ -1,0 +1,29 @@
+{
+    "production_model": "neuralrank-v1-final",
+    "models": {
+        "neuralrank-v1-final": {
+            "path": "models/checkpoints/neuralrank-v1-final",
+            "base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "dataset": "MS MARCO",
+            "negative_strategy": "advanced-hard-negative-v2",
+            "metrics": {
+                "MRR@10": 0.868,
+                "NDCG@10": 0.893
+            },
+            "created_at": 1700000000.0,
+            "status": "production"
+        },
+        "neuralrank-v2-test": {
+            "path": "models/checkpoints/neuralrank-v2-test",
+            "base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "dataset": "MS MARCO",
+            "negative_strategy": "advanced-hard-negative-v3",
+            "metrics": {
+                "MRR@10": 0.875,
+                "NDCG@10": 0.9
+            },
+            "created_at": 1783268512.541893,
+            "status": "development"
+        }
+    }
+}
