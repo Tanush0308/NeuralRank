@@ -1,0 +1,22 @@
+normalizer:
+  enabled: true
+
+spell:
+  enabled: true
+  threshold: 0.8
+
+expansion:
+  enabled: true
+  max_expansions: 5
+
+intent:
+  enabled: true
+
+entities:
+  enabled: true
+
+difficulty:
+  enabled: true
+
+cache:
+  enabled: true

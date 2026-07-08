@@ -1,0 +1,14 @@
+[
+  {
+    "clean": "machine learning tutorial",
+    "noisy": "machne lerning tutoiral"
+  },
+  {
+    "clean": "neural network architecture",
+    "noisy": "nural netwrk archtecture"
+  },
+  {
+    "clean": "python database tutorial",
+    "noisy": "pyton datbase toturial"
+  }
+]

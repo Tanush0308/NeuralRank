@@ -1,32 +1,109 @@
+# ==================================================
+# Python
+# ==================================================
+
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
 
+# Virtual environments
 .env
-.venv
+.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
 
+
+# ==================================================
+# NeuralRank Generated Data
+# ==================================================
+
+# MS MARCO / processed datasets
 data/cache/
 data/processed/
 data/raw/
+data/ltr/
+
+# Generated embeddings/features
 *.npy
+*.npz
+
+# Large dataset files
 *.jsonl
+*.jsonl.gz
+
+
+# ==================================================
+# ML Models / Checkpoints
+# ==================================================
+
+# Fine tuned models
+models/checkpoints/
+
+# Generated ONNX exports
+models/onnx/
+
+# Model binaries
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+
+# ==================================================
+# Experiment Outputs
+# ==================================================
+
+experiments/runs/
 
 ml/experiments/results.json
 ml/experiments/*.json
 
+
+# ==================================================
+# Benchmark / Runtime Reports
+# ==================================================
+
+reports/*.json
+
+out.txt
+eval_out.txt
+
+*.log
+
+
+# ==================================================
+# Keep Useful Small Test Data
+# ==================================================
+
+!tests/
+!tests/**
+!configs/
+!configs/**
+
+
+# ==================================================
+# Frontend / Node
+# ==================================================
+
 node_modules/
+
 dist/
 dist-ssr/
+
 *.local
 
+
+# ==================================================
+# IDE / OS
+# ==================================================
+
+.vscode/
+.idea/
+
 .DS_Store
-
-models/checkpoints/
-experiments/runs/
-
+Thumbs.db

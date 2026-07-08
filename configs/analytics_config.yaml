@@ -1,0 +1,36 @@
+# ==========================================
+# NeuralRank Phase 3.4.1
+# Analytics & Feedback Configuration
+# ==========================================
+
+enabled: true
+
+# How logging executes (should always be true in production)
+async_logging: true
+
+# Queue capacity before dropping events
+queue_size: 10000
+
+# Batch flush thresholds
+batch_size: 100
+flush_interval: 2.0  # seconds
+
+# Database write retries
+retry_count: 3
+retry_delay: 1.0  # seconds
+
+# Database
+database:
+  pool_size: 10
+  max_overflow: 20
+
+# Which events/components to store
+store_results: true
+store_scores: true
+store_query_features: true
+store_trace: true
+store_sessions: true
+store_clicks: true
+store_dwell: true
+
+debug: false

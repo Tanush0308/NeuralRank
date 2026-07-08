@@ -6,15 +6,41 @@ from backend.core.logger import logger
 ES_URL = os.getenv("ELASTICSEARCH_URL", "http://localhost:9200")
 INDEX_NAME = "msmarco_passages"
 
+
 class BM25Retriever(BaseRetriever):
+    """
+    BM25 retriever using Elasticsearch.
+    Singleton: only one Elasticsearch client is created for the process lifetime.
+    Connection pooling is tuned for low-latency single-host deployments.
+    """
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance._initialized = False
+        return cls._instance
+
     def __init__(self):
-        self.es = Elasticsearch(ES_URL)
+        if getattr(self, "_initialized", False):
+            return
+
+        self.es = Elasticsearch(
+            ES_URL,
+            # Reuse HTTP connections — avoids TCP handshake per request
+            http_compress=True,
+            max_retries=3,
+            retry_on_timeout=True,
+            # Keep connections alive between requests
+            connections_per_node=10,
+        )
+        self._initialized = True
 
     def create_index(self):
         logger.info(f"Creating index {INDEX_NAME}...")
         if self.es.indices.exists(index=INDEX_NAME):
             self.es.indices.delete(index=INDEX_NAME)
-            
+
         settings = {
             "settings": {
                 "number_of_shards": 1,
@@ -63,13 +89,13 @@ class BM25Retriever(BaseRetriever):
             },
             "size": top_k
         }
-        
+
         try:
             res = self.es.search(index=INDEX_NAME, body=body)
         except Exception as e:
             logger.error(f"Elasticsearch search failed: {e}")
             return []
-            
+
         results = []
         for rank, hit in enumerate(res["hits"]["hits"], start=1):
             results.append({
@@ -78,5 +104,5 @@ class BM25Retriever(BaseRetriever):
                 "bm25_score": hit["_score"],
                 "bm25_rank": rank
             })
-            
+
         return results

@@ -4,7 +4,17 @@ from sentence_transformers import CrossEncoder
 from backend.core.logger import logger
 
 class NeuralRanker:
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance._initialized = False
+        return cls._instance
+
     def __init__(self, model_name: str, device: str = "auto", batch_size: int = 32, max_length: int = 512, model_source: str = "huggingface"):
+        if getattr(self, "_initialized", False):
+            return
         self.model_name = model_name
         self.batch_size = batch_size
         self.max_length = max_length
@@ -29,6 +39,7 @@ class NeuralRanker:
         
         logger.info("Neural Ranker Loaded. Running warmup...")
         self._warmup()
+        self._initialized = True
 
     def _warmup(self):
         # Warmup to initialize CUDA kernels and avoid first-request latency

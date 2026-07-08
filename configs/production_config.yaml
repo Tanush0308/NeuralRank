@@ -1,0 +1,82 @@
+# ==========================================
+# NeuralRank Phase 3.3
+# Production Configuration
+# ==========================================
+
+
+# ------------------------------
+# Model Management
+# ------------------------------
+
+models:
+  preload: true
+
+
+# ------------------------------
+# Search Cache
+# ------------------------------
+
+cache:
+  enabled: true
+  backend: redis
+  redis_url: "redis://localhost:6379/0"
+
+  fallback:
+    enabled: true
+    type: memory_lru
+
+
+# ------------------------------
+# ONNX Optimization
+# ------------------------------
+
+onnx:
+  enabled: true
+  fallback_to_pytorch: true
+
+  model_path: "models/onnx/neuralrank.onnx"
+
+
+# ------------------------------
+# GPU Batch Processing
+# ------------------------------
+
+batch:
+  enabled: true
+
+  max_size: 32
+
+  timeout_ms: 20
+
+
+# ------------------------------
+# Search Tracing
+# ------------------------------
+
+tracing:
+  enabled: true
+
+
+# ------------------------------
+# Production Safety
+# ------------------------------
+
+fallback:
+  enabled: true
+
+  levels:
+    - ltr
+    - neural
+    - bm25
+
+
+# ------------------------------
+# Performance Targets
+# ------------------------------
+
+performance:
+  target_latency_ms: 200
+
+  preserve_metrics:
+    mrr_at_10: 0.9171
+    ndcg_at_10: 0.9373
