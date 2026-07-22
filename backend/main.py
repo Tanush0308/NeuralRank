@@ -14,6 +14,7 @@ from backend.analytics.feedback_service import FeedbackService
 from backend.analytics.schemas import (
     SearchFeedbackRequest, ClickFeedbackRequest, DwellFeedbackRequest, SessionEndRequest
 )
+from backend.analytics_engine.router import router as analytics_router
 
 # Global Orchestrator Instance
 orchestrator = None
@@ -120,6 +121,11 @@ async def feedback_session_end(request: SessionEndRequest):
     if feedback_service:
         feedback_service.log_session_end(request.session_id)
     return {"status": "accepted"}
+
+# ===============================================
+# Analytics Engine Endpoints (Phase 3.4.2)
+# ===============================================
+app.include_router(analytics_router, prefix="/api/analytics", tags=["analytics"])
     
 if __name__ == "__main__":
     import uvicorn

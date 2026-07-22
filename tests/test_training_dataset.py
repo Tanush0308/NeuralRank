@@ -17,8 +17,31 @@ def test_dataset_cache(tmp_path):
     assert dataset_handler.train_file.exists()
     assert dataset_handler.val_file.exists()
     
+    mock_config = {
+        "negative_sampling": {
+            "negatives_per_query": 5,
+            "bm25_pool_size": 100,
+            "use_cross_encoder_mining": False
+        },
+        "data": {
+            "max_samples": 10
+        }
+    }
+    
+    # Write metadata to trigger cache loading correctly
+    import json
+    metadata = {
+        "strategy": "advanced-v2",
+        "negatives_per_query": mock_config["negative_sampling"]["negatives_per_query"],
+        "bm25_pool_size": mock_config["negative_sampling"]["bm25_pool_size"],
+        "cross_encoder_mining": mock_config["negative_sampling"]["use_cross_encoder_mining"],
+        "max_samples": mock_config["data"]["max_samples"]
+    }
+    with open(dataset_handler.metadata_file, "w") as f:
+        json.dump(metadata, f)
+        
     # Load cache
-    loaded_train, loaded_val = dataset_handler.load_dataset()
+    loaded_train, loaded_val = dataset_handler.load_dataset(config=mock_config)
     
     assert len(loaded_train) == 1
     assert loaded_train[0].texts[0] == "query1"

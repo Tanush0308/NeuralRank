@@ -6,21 +6,21 @@
         "Latency": 55.0
     },
     "dense": {
-        "NDCG@10": 0.8309,
-        "MRR@10": 0.7985,
+        "NDCG@10": 0.831,
+        "MRR@10": 0.7986,
         "Recall@100": 1.0,
-        "Latency": 37.0
+        "Latency": 56.0
     },
     "neuralrank": {
         "NDCG@10": 0.9263,
         "MRR@10": 0.9084,
         "Recall@100": 1.0,
-        "Latency": 181.0
+        "Latency": 229.0
     },
     "ltr": {
         "NDCG@10": 0.9373,
         "MRR@10": 0.9171,
         "Recall@100": 1.0,
-        "Latency": 236.0
+        "Latency": 335.0
     }
 }
